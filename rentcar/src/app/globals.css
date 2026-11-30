@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #b53232;
+  --color-brand-dark: #962626;
+  /* Encre noire, utilisée pour tous les textes */
+  --color-ink: #0d0d0d;
+  --color-anthracite: #4a4a4a;
+  --color-mist: #f5f5f5;
+  --color-line: #c3c5c4;
+  /* Fond studio de la vidéo, utilisé sur tout le site */
+  --color-studio: #f4f3ee;
+  /* Ton plus clair pour les grands demi-cercles */
+  --color-paper: #eae8e0;
+  --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-src), "Didot", "Bodoni 72", serif;
+  --font-script: var(--font-script-src), "Snell Roundhand", cursive;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-studio font-sans text-ink;
+    font-stretch: 112%;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+  select option {
+    background: var(--color-studio);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
+  }
+  /* Grand titre : serif étroite très contrastée, en capitales */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.86;
+  }
+  /* Accent manuscrit */
+  .script {
+    font-family: var(--font-script);
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  /* Petit libellé en capitales, sans élargie */
+  .tag {
+    @apply text-[0.62rem] leading-[1.35] font-bold tracking-[0.06em] uppercase;
+    font-stretch: 125%;
+  }
+  .eyebrow {
+    @apply inline-flex max-w-full flex-wrap items-center text-[0.62rem] leading-[1.4] font-bold tracking-[0.08em] uppercase;
+    font-stretch: 125%;
+  }
+  .body-s {
+    @apply text-[0.78rem] leading-[1.55] font-normal;
+    font-stretch: 112%;
+  }
+  .field-label {
+    @apply mb-2 block text-[0.6rem] font-bold tracking-[0.08em] text-anthracite uppercase;
+    font-stretch: 125%;
+  }
+  .field {
+    @apply h-11 w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 text-[0.8rem] text-ink transition-colors duration-300 outline-none placeholder:text-anthracite/50 hover:border-ink/50 focus:border-ink focus-visible:outline-none aria-[invalid=true]:border-brand;
+  }
+  textarea.field {
+    @apply h-auto py-3;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs text-brand;
+  }
+}
+
+/* ---------- Animations ---------- */
+
+/* Intro en arche : masquée si déjà vue */
+.intro-skip .intro-overlay { display: none; }
+html.intro-logo-pending [data-header-logo] { opacity: 0; }
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+
+/* Lignes révélées par glissement (SplitText) */
+.reveal-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.reveal-line > .reveal-inner { display: block; will-change: transform; }
+
+/* Badge circulaire en rotation */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 22s linear infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Animations ERA : éléments masqués jusqu'à leur révélation (seulement si le JS d'animation tourne) */
+html.era-js [data-scroll-reveal]:not([data-scroll-reveal="w"]) {
+  visibility: hidden;
+}
+.split-char,
+.split-word {
+  will-change: transform, opacity;
+}
+[data-scroll-reveal="h"],
+[data-scroll-reveal="a"] {
+  perspective: 60rem;
+}
+[data-scroll-reveal="slide"] {
+  overflow: hidden;
+}
